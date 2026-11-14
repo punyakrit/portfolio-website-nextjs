@@ -157,7 +157,7 @@ export default function RootLayout({
         env.NEXT_PUBLIC_CLARITY_ID as string
       }');`}
         </Script>
-        {/* Minilytics: self-hosted, revenue-first analytics on Cloudflare
+        {/* Open Analytics: self-hosted, revenue-first analytics on Cloudflare
             (analytics.punyakrit.dev). The website id is public by design.
             Localhost visits are ignored by the script itself. */}
         <Script
