@@ -4,7 +4,8 @@
  * Notes that are easy to get wrong and expensive to debug:
  *  - `nodejs_compat` is required: Next's server runtime and @prisma/adapter-pg
  *    both reach for Node built-ins.
- *  - `main` points at the OpenNext build output, not at any file in src/.
+ *  - `main` is worker.ts: OpenNext's generated worker, with crawler reporting in front
+ *    (crawlers.ts). OPEN_ANALYTICS_KEY is a secret, like every server-side value.
  *  - NEXT_INC_CACHE_R2_BUCKET is the binding name @opennextjs/cloudflare's
  *    r2IncrementalCache looks up by convention. Renaming it silently disables
  *    the cache rather than erroring.
@@ -22,7 +23,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio-website",
-  "main": ".open-next/worker.js",
+  "main": "worker.ts",
   "compatibility_date": "2025-09-23",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "keep_names": false,
