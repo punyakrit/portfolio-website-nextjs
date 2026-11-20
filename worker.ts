@@ -1,6 +1,6 @@
 /**
  * The Worker's entry: OpenNext's generated worker, with search engines and AI crawlers reported to Open
- * Analytics on the way in (crawlers.ts). Everything else is OpenNext's, unchanged.
+ * Analytics once their answer is ready, with its status (crawlers.ts). Everything else is OpenNext's, unchanged.
  */
 // `.open-next/worker.js` is generated at build time, so it may not exist yet when this is type-checked,
 // and is untyped once it does. Only an ignore covers both.
@@ -15,8 +15,14 @@ type Handler = { fetch(request: Request, env: unknown, ctx: Context): Promise<Re
 const site = handler as Handler;
 
 export default {
-  fetch(request: Request, env: unknown, ctx: Context) {
-    reportCrawler(request, env, ctx);
-    return site.fetch(request, env, ctx);
+  async fetch(request: Request, env: unknown, ctx: Context) {
+    let status = 500;
+    try {
+      const response = await site.fetch(request, env, ctx);
+      status = response.status;
+      return response;
+    } finally {
+      reportCrawler(request, env, ctx, status);
+    }
   },
 };
