@@ -111,7 +111,13 @@ export default async function ProjectPage({
           All work
         </Link>
 
-        <h1 className="mt-6 font-display text-[clamp(2.5rem,6vw,5rem)] leading-[1] tracking-[-0.03em]">
+        {(project.timeline || project.team) && (
+          <p className="mt-6 text-sm text-muted-foreground">
+            {[project.timeline, project.team].filter(Boolean).join(" · ")}
+          </p>
+        )}
+
+        <h1 className={`${project.timeline || project.team ? "mt-2" : "mt-6"} font-display text-[clamp(2.5rem,6vw,5rem)] leading-[1] tracking-[-0.03em]`}>
           {project.title}
         </h1>
 

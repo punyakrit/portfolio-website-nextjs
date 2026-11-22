@@ -15,6 +15,10 @@ interface Project {
   /** Four proof points for the homepage card. No tiles = compact row. */
   tiles?: { value: string; label: string }[];
   summary: string;
+  /** When it was built, shown above the title on /pow and the case study. */
+  timeline?: string;
+  /** Who built it, when it was not solo. Shown next to `timeline`. */
+  team?: string;
   tech: string[];
   problem: string;
   solution: string;
@@ -124,6 +128,8 @@ export const projects: Project[] = [
   ],
   summary:
     "Script in, ready-to-post UGC ad out. AWS render pipeline, 50+ brands, 32+ languages.",
+  timeline: "Feb – Mar 2026",
+  team: "Built with a team",
   tech: [
     "Next.js",
     "TypeScript",

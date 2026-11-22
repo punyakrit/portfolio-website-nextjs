@@ -82,6 +82,11 @@ export default function ProjectsPage() {
               </Link>
 
               <div className="min-w-0 lg:col-span-6">
+                {(project.timeline || project.team) && (
+                  <p className="mb-2 text-sm text-muted-foreground">
+                    {[project.timeline, project.team].filter(Boolean).join(" · ")}
+                  </p>
+                )}
                 <h2 className="font-display text-2xl leading-tight sm:text-3xl">
                   <Link href={href} className="no-underline hover:underline underline-offset-4">
                     {project.title}
