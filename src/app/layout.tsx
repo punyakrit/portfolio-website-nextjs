@@ -158,12 +158,12 @@ export default function RootLayout({
       }');`}
         </Script>
         {/* Open Analytics: self-hosted, revenue-first analytics on Cloudflare
-            (analytics.punyakrit.dev). The website id is public by design.
+            (tryseabird.com). The website id is public by design.
             Localhost visits are ignored by the script itself. */}
         <Script
           defer
           data-website-id="14fa01a30e3d7f0b"
-          src="https://analytics.punyakrit.dev/js/script.js"
+          src="https://tryseabird.com/js/script.js"
         />
       </body>
     </html>

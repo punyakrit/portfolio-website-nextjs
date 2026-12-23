@@ -9,7 +9,7 @@
  * Needs the site's key as the OPEN_ANALYTICS_KEY secret (`npx wrangler secret put OPEN_ANALYTICS_KEY`;
  * the key is in the dashboard under Settings → AI crawlers). Without it, this does nothing.
  */
-const ENDPOINT = "https://analytics.punyakrit.dev/api/v1/crawls";
+const ENDPOINT = "https://tryseabird.com/api/v1/crawls";
 const CRAWLERS = /cohere-training-data-crawler|meta-externalfetcher|meta-externalagent|Claude-SearchBot|Perplexity-User|MistralAI-User|DuckAssistBot|OAI-SearchBot|PerplexityBot|ChatGPT-User|anthropic-ai|Claude-User|GoogleOther|DuckDuckBot|Baiduspider|Bytespider|Googlebot|YandexBot|ClaudeBot|Amazonbot|cohere-ai|Applebot|PetalBot|Timpibot|bingbot|Diffbot|YouBot|GPTBot|AI2Bot|CCBot/i;
 /** Build files, images, fonts, styles and scripts. Pages, robots.txt, sitemap.xml and llms.txt are reported. */
 const ASSET = /^\/(?:_next|_astro|cdn-cgi)\/|\.(?:png|jpe?g|gif|svg|webp|avif|ico|css|js|mjs|map|woff2?|ttf|mp4|webm)$/i;
