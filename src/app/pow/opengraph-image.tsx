@@ -7,7 +7,7 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   return renderOgImage({
     title: "What I've built",
-    line: "Six products shipped end to end: RemJobs, an AI demo video builder, a generative video pipeline, retrieval over large codebases, uptime monitoring and an iOS app.",
+    line: "Seven products shipped end to end: RemJobs, Seabird, an AI demo video builder, a generative video pipeline, retrieval over large codebases, uptime monitoring and an iOS app.",
     meta: "punyakrit.dev/pow",
   });
 }

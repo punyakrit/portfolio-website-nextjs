@@ -13,12 +13,12 @@ import { SITE_URL, SEO_CONFIG } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Punyakrit Singh Makhni | Full-Stack AI Engineer",
   description:
-    "Full-stack AI engineer. I built RemJobs, 400K+ live jobs from 250K+ startups, searchable from Claude and ChatGPT. Open to remote full-stack, AI and founding engineer roles.",
+    SEO_CONFIG.description,
   alternates: { canonical: "/" },
   openGraph: {
     title: "Punyakrit Singh Makhni | Full-Stack AI Engineer",
     description:
-      "Full-stack AI engineer. I built RemJobs, 400K+ live jobs from 250K+ startups, searchable from Claude and ChatGPT. Open to remote full-stack, AI and founding engineer roles.",
+      SEO_CONFIG.description,
     url: SITE_URL,
     type: "profile",
   },
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Punyakrit Singh Makhni | Full-Stack AI Engineer",
     description:
-      "Full-stack AI engineer. I built RemJobs, 400K+ live jobs from 250K+ startups, searchable from Claude and ChatGPT. Open to remote full-stack, AI and founding engineer roles.",
+      SEO_CONFIG.description,
     site: SEO_CONFIG.twitterHandle,
     creator: SEO_CONFIG.twitterHandle,
   },
@@ -36,7 +36,7 @@ const homepageFAQs = [
   {
     question: "What has Punyakrit built?",
     answer:
-      "Production web and mobile products, end to end. RemJobs, 400K+ live jobs from 250K+ startups, searchable from Claude and ChatGPT through an MCP server he built. An AI Demo Video Builder that orchestrates four models across an eight-phase pipeline to turn screen recordings into narrated demos. Muze CMO, a marketing agent that reads live Meta and Google Ads data, predicts whether a creative will perform before spend, and generates new image and video ads. InfiniteUGC, a video pipeline used by 50+ brands across 32+ languages. CodeLens, retrieval over large codebases using pgvector. And an iOS app shipped on the App Store.",
+      "Production web and mobile products, end to end. RemJobs, 1.4M+ live jobs and a map of 360K+ startups, searchable from Claude and ChatGPT through an MCP server he built. Seabird, web analytics that shows which visits turn into sales. An AI Demo Video Builder that orchestrates four models across an eight-phase pipeline to turn screen recordings into narrated demos. Muze CMO, a marketing agent that reads live Meta and Google Ads data, predicts whether a creative will perform before spend, and generates new image and video ads. InfiniteUGC, a video pipeline used by 50+ brands across 32+ languages. CodeLens, retrieval over large codebases using pgvector. And an iOS app shipped on the App Store.",
   },
   {
     question: "How does Punyakrit approach shipping AI features inside product?",

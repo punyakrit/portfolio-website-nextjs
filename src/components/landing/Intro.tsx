@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { socials } from "@/lib/socials";
 import StartupMap from "./StartupMap";
 import { Drift, Magnetic, Rise } from "./Motion";
@@ -61,7 +62,7 @@ function Intro() {
             <a
               href="https://www.remjobs.works/"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               className="text-foreground underline-offset-4"
             >
               RemJobs
@@ -71,10 +72,17 @@ function Intro() {
 
           <Reveal className="max-w-[60ch] space-y-5 text-lg leading-[1.6] lg:col-span-7 lg:col-start-6">
             <p>
-              RemJobs is my own product: 400K+ live jobs from 250K+ startups,
-              searchable from Claude and ChatGPT through an MCP server I built.
-              About 200 people visit a day and it has paying users. I built all
-              of it on my own.
+              RemJobs is my own product: 1.4M+ live jobs and a map of 360K+
+              startups, searchable from Claude and ChatGPT through an MCP server
+              I built. More than 30,000 people visit a week and it has paying
+              users. I built all of it on my own.
+            </p>
+            <p>
+              <Link href="/pow/seabird" className="underline-offset-4">
+                Seabird
+              </Link>{" "}
+              is my second one: web analytics that shows which visits turn into
+              sales. It measures RemJobs and this site.
             </p>
             <p className="text-muted-foreground">
               Before that I spent 2 years working remotely for US startups. I

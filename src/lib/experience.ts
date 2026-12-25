@@ -75,10 +75,10 @@ export const experience: Readonly<Role[]> = [
         bullets: [
             [
                 { type: "text", value: "Built and run it alone: " },
-                { type: "highlight", value: "400K+ live jobs" },
-                { type: "text", value: " from " },
-                { type: "highlight", value: "250K+ startups" },
-                { type: "text", value: ", read straight from their hiring systems. Launched Sep 2026, about 200 visitors a day, " },
+                { type: "highlight", value: "1.4M+ live jobs" },
+                { type: "text", value: ", read straight from company career pages, and a map of " },
+                { type: "highlight", value: "360K+ startups" },
+                { type: "text", value: ". Launched Sep 2026, 30,000+ visitors a week, " },
                 { type: "highlight", value: "paying users" },
                 { type: "text", value: " since Oct." }
             ],
@@ -93,9 +93,9 @@ export const experience: Readonly<Role[]> = [
                 { type: "text", value: ": a crashed run writes nothing, and the next run resumes from the last good snapshot." }
             ],
             [
-                { type: "text", value: "Served search from a " },
-                { type: "highlight", value: "warm in-memory index" },
-                { type: "text", value: " in 8-16 ms on Cloudflare." }
+                { type: "text", value: "Serves search from an " },
+                { type: "highlight", value: "in-memory index in four parts" },
+                { type: "text", value: ": half of all searches over 1.4M+ jobs take under 70 ms on the server." }
             ]
         ],
         links: {

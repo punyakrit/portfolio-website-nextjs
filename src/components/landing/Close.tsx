@@ -1,6 +1,7 @@
 import React from "react";
 import { MAP } from "@/lib/startupMap";
 import { socials } from "@/lib/socials";
+import LiveWidget from "./LiveWidget";
 import NightMap from "./NightMap";
 import { Magnetic, Rise } from "./Motion";
 import { Reveal } from "./Reveal";
@@ -52,7 +53,13 @@ function Close() {
           <NightMap />
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-sm lg:mt-28">
+        {/* Who is here now, by Seabird. Only this site's own count (his choice, 2026-12-26). */}
+        <div className="mt-10 flex items-center gap-3 text-sm lg:mt-28">
+          <span className="opacity-70">This site</span>
+          <LiveWidget site="portfolio" look="small" theme="dark" />
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-sm">
           <div className="flex gap-5">
             <a href={socials.github} target="_blank" rel="noopener noreferrer" className={linkClass}>GitHub</a>
             <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>LinkedIn</a>

@@ -19,8 +19,8 @@ const CITIES = [
 
 // Water labels, the way an atlas sets them.
 const OCEANS = [
-  { text: "250K+ startups", lat: 8, lng: -152 },
-  { text: "400K+ live jobs", lat: -22, lng: -14 },
+  { text: "360K+ startups", lat: 8, lng: -152 },
+  { text: "1.4M+ live jobs", lat: -22, lng: -14 },
 ] as const;
 
 const ME = mapPosition(12.97, 77.59);

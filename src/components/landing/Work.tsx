@@ -80,7 +80,7 @@ async function Work() {
               <div>
                 <h3 className="font-display text-3xl leading-tight sm:text-4xl">RemJobs</h3>
                 <p className="mt-2 max-w-[32ch] leading-snug text-white/70">
-                  A live map of startups and their jobs, searchable from Claude
+                  A live search over startup and remote jobs, also from Claude
                   and ChatGPT. I built all of it alone.
                 </p>
               </div>
@@ -95,8 +95,8 @@ async function Work() {
             </div>
 
             <div className="relative z-10 grid grid-cols-3 gap-3 sm:gap-4">
-              <Stat value="400K+" label="live jobs" />
-              <Stat value="250K+" label="startups" />
+              <Stat value="1.4M+" label="live jobs" />
+              <Stat value="360K+" label="startups" />
               <Stat value="MCP" label="server with OAuth" />
             </div>
           </div>
@@ -115,21 +115,21 @@ async function Work() {
           </div>
         </Tile>
 
-        <Tile href="/pow/infiniteugc" label="InfiniteUGC case study" className="sm:col-span-6 lg:col-span-5">
-          <div className="relative h-[22rem] bg-[#cfe9fb]">
+        <Tile href="/pow/seabird" label="Seabird case study" className="sm:col-span-6 lg:col-span-8">
+          <div className="relative h-[22rem] bg-[#eaf1ff]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/work/infiniteugc-hero.jpg"
+              src="/work/seabird-home.jpg"
               alt=""
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-left transition-transform duration-700 group-hover:scale-[1.04]"
+              className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
             />
-            <Caption title="InfiniteUGC" text="AI video ads, 50+ brands in 32+ languages" />
+            <Caption title="Seabird" text="Web analytics that shows which visits turn into sales" />
           </div>
         </Tile>
 
-        <Tile href="/pow/craft-trading" label="Craft Trading case study" className="sm:col-span-3 lg:col-span-3" delay={0.06}>
+        <Tile href="/pow/craft-trading" label="Craft Trading case study" className="sm:col-span-3 lg:col-span-4" delay={0.08}>
           <div className="relative h-[24rem] overflow-hidden bg-gradient-to-b from-[#0f766e] to-[#0b4f4a] p-6 text-white sm:h-[22rem]">
             <h3 className="font-display text-xl leading-tight sm:text-2xl">Craft Trading</h3>
             <p className="mt-1 text-sm leading-snug text-white/80">React Native, on the App Store</p>
@@ -154,7 +154,21 @@ async function Work() {
           </div>
         </Tile>
 
-        <Tile href="/pow/codelens" label="CodeLens case study" className="sm:col-span-3 lg:col-span-4" delay={0.12}>
+        <Tile href="/pow/infiniteugc" label="InfiniteUGC case study" className="sm:col-span-3 lg:col-span-7">
+          <div className="relative h-[22rem] bg-[#cfe9fb]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/work/infiniteugc-hero.jpg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-left transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+            <Caption title="InfiniteUGC" text="AI video ads, 50+ brands in 32+ languages" />
+          </div>
+        </Tile>
+
+        <Tile href="/pow/codelens" label="CodeLens case study" className="sm:col-span-6 lg:col-span-5" delay={0.08}>
           <div className="relative h-[22rem] bg-[#f7f8fb]">
             <RepoQuery />
             <Caption title="CodeLens" text="Ask an unfamiliar repo questions about itself" />

@@ -30,7 +30,7 @@ export default async function Image({
   if (!project) {
     return renderOgImage({
       title: "What I've built",
-      line: "Six products shipped end to end, with the decisions behind each.",
+      line: "Seven products shipped end to end, with the decisions behind each.",
       meta: "punyakrit.dev/pow",
     });
   }

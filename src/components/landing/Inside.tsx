@@ -24,10 +24,10 @@ const WIDE_BOXES: Box[] = [
     h: 46,
     title,
   })),
-  { x: 230, y: 110, w: 190, h: 110, title: "Cloudflare container", sub: "reads every public board" },
+  { x: 230, y: 110, w: 190, h: 110, title: "Collector", sub: "reads every public board" },
   { x: 490, y: 110, w: 180, h: 110, title: "Classify", sub: "role, location, remote scope" },
-  { x: 740, y: 110, w: 190, h: 110, title: "Index in memory", sub: "search in 8-16 ms", lead: true },
-  { x: 1000, y: 48, w: 160, h: 96, title: "remjobs.works", sub: "map and search" },
+  { x: 740, y: 110, w: 190, h: 110, title: "Index in memory", sub: "four parts, 1.4M+ jobs", lead: true },
+  { x: 1000, y: 48, w: 160, h: 96, title: "remjobs.works", sub: "search and map" },
   { x: 1000, y: 186, w: 160, h: 96, title: "MCP server", sub: "Claude, ChatGPT, Cursor" },
 ];
 
@@ -41,10 +41,10 @@ const WIDE_PATHS = [
 
 const TALL_BOXES: Box[] = [
   { x: 0, y: 0, w: 360, h: 84, title: "Hiring systems", sub: "Greenhouse, Ashby, Lever, Workable and more" },
-  { x: 40, y: 134, w: 280, h: 84, title: "Cloudflare container", sub: "reads every public board" },
+  { x: 40, y: 134, w: 280, h: 84, title: "Collector", sub: "reads every public board" },
   { x: 40, y: 268, w: 280, h: 84, title: "Classify", sub: "role, location, remote scope" },
-  { x: 40, y: 402, w: 280, h: 84, title: "Index in memory", sub: "search in 8-16 ms", lead: true },
-  { x: 0, y: 546, w: 170, h: 96, title: "remjobs.works", sub: "map and search" },
+  { x: 40, y: 402, w: 280, h: 84, title: "Index in memory", sub: "four parts, 1.4M+ jobs", lead: true },
+  { x: 0, y: 546, w: 170, h: 96, title: "remjobs.works", sub: "search and map" },
   { x: 190, y: 546, w: 170, h: 96, title: "MCP server", sub: "Claude, ChatGPT, Cursor" },
 ];
 
@@ -71,7 +71,7 @@ function Diagram({
 }) {
   const reduced = useCalm();
   return (
-    <svg viewBox={viewBox} className={className} role="img" aria-label="RemJobs reads public job boards in a Cloudflare container, classifies every job, holds the index in memory, and serves it to the website and to AI assistants through an MCP server.">
+    <svg viewBox={viewBox} className={className} role="img" aria-label="RemJobs reads public job boards, classifies every job, holds the index in memory in four parts, and serves it to the website and to AI assistants through an MCP server.">
       {paths.map((d, i) => (
         <motion.path
           key={d}

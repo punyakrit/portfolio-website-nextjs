@@ -12,7 +12,7 @@ import { SITE_URL, SEO_CONFIG } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Projects | Full-Stack and AI Products",
   description:
-    "Products built by Punyakrit Singh Makhni, with the architecture decisions behind them. A multi-model video agent, a generative video pipeline, retrieval over large codebases, distributed monitoring, and an iOS app.",
+    "Products built by Punyakrit Singh Makhni, with the architecture decisions behind them. A job search over 1.4M+ jobs, web analytics, a multi-model video agent, a generative video pipeline, retrieval over large codebases, distributed monitoring, and an iOS app.",
   alternates: { canonical: "/pow" },
   openGraph: {
     title: "Projects | Punyakrit Singh Makhni",
@@ -56,7 +56,7 @@ export default function ProjectsPage() {
           What I&apos;ve built
         </h1>
         <p className="mt-5 max-w-[52ch] text-lg leading-[1.5] text-muted-foreground sm:text-xl">
-          Six products shipped end to end: web, mobile and the AI inside them.
+          Seven products shipped end to end: web, mobile and the AI inside them.
           Each case study covers the problem, how I built it and why it matters.
         </p>
       </header>
@@ -104,7 +104,7 @@ export default function ProjectsPage() {
                     <a
                       href={project.link}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="noopener"
                       className="text-muted-foreground underline-offset-4 hover:text-foreground"
                     >
                       Open {host(project.link)}

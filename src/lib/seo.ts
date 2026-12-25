@@ -9,7 +9,7 @@ export const SEO_CONFIG = {
   jobTitle: "Full-Stack AI Engineer",
   location: "Remote",
   description:
-    "Full-stack AI engineer. I built RemJobs, 400K+ live jobs from 250K+ startups, searchable from Claude and ChatGPT. Open to remote full-stack, AI and founding engineer roles.",
+    "Full-stack AI engineer. I built RemJobs, 1.4M+ live jobs searchable from Claude and ChatGPT, and Seabird, analytics that ties visits to sales. Open to remote roles.",
   url: SITE_URL,
   email: "punyakritsinghmakhni@gmail.com",
   image: `${SITE_URL}/profile.jpeg`,

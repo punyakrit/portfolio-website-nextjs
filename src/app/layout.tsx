@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     template: `%s | ${SEO_CONFIG.name}`,
   },
   description:
-    "Full-stack AI engineer. I built RemJobs, 400K+ live jobs from 250K+ startups, searchable from Claude and ChatGPT. Open to remote full-stack, AI and founding engineer roles.",
+    SEO_CONFIG.description,
   applicationName: `${SEO_CONFIG.name} Portfolio`,
   category: "Technology",
   keywords: [...PRIMARY_KEYWORDS],
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${SEO_CONFIG.name} | Full-Stack AI Engineer`,
     description:
-      "Full-stack AI engineer. I built RemJobs, 400K+ live jobs from 250K+ startups, searchable from Claude and ChatGPT. Open to remote full-stack, AI and founding engineer roles.",
+      SEO_CONFIG.description,
     url: SITE_URL,
     siteName: `${SEO_CONFIG.name} Portfolio`,
     locale: "en_US",
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SEO_CONFIG.name} | Full-Stack AI Engineer`,
     description:
-      "Full-stack AI engineer. I built RemJobs, 400K+ live jobs from 250K+ startups, searchable from Claude and ChatGPT. Open to remote full-stack, AI and founding engineer roles.",
+      SEO_CONFIG.description,
     site: SEO_CONFIG.twitterHandle,
     creator: SEO_CONFIG.twitterHandle,
   },

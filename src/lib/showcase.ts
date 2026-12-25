@@ -6,7 +6,7 @@ const CDN = env.NEXT_PUBLIC_CLOUDFRONT_URL;
 // projectsData.ts.
 export const REMJOBS_SHOTS = [
   "/remjobs.jpg",
-  "/work/remjobs-jobs.jpg",
+  "/work/remjobs-list.jpg",
   "/work/remjobs-mcp.jpg",
 ];
 export const CRAFT_PHONES = [`${CDN}/ct1.png`, `${CDN}/ct4.png`];

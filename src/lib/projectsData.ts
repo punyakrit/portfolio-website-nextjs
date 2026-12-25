@@ -6,6 +6,8 @@ interface Project {
   image: string;
   /** Natural pixel size of `image`, so it lays out at its own shape before it loads. */
   imageSize?: [number, number];
+  /** A line under the picture on the case study, such as where its numbers come from. */
+  imageNote?: string;
   link?: string;
   github?: string;
   appStoreLink?: string;
@@ -23,36 +25,55 @@ interface Project {
   problem: string;
   solution: string;
   whyThis: string;
+  /** What it does, each line leading to the product's own page about it. */
+  featuresTitle?: string;
+  features?: { title: string; text: string; href: string }[];
+  /** RemJobs' real traffic, drawn by Seabird. */
+  live?: { title: string; text: string };
+  shotsTitle?: string;
+  shots?: { src: string; size: [number, number]; caption: string }[];
+  faqs?: { question: string; answer: string }[];
+  /** For search results, when the name alone says too little. */
+  seo?: { title: string; description: string };
   category: "web" | "mobile";
 }
 
 // Ordered deliberately. RemJobs leads because it is the clearest full-stack
-// evidence on the page - data pipeline, search, map, auth, billing and the MCP
-// server are all mine, and it is live with numbers anyone can check.
+// evidence on the page: data pipeline, search, map, auth, billing and the MCP
+// server are all mine, and it is live with numbers anyone can check. Seabird is
+// next: the second product, and it measures the first.
+// The RemJobs numbers were read from the live site on 2026-12-26: 1,481,425 open
+// jobs, 366,022 startups, 38,222 visitors in 7 days. Round down, never up.
 export const projects: Project[] = [
 {
   category: "web",
   title: "RemJobs",
   description:
-    "A live map of 250K+ startups and 400K+ open jobs, read straight from their hiring systems. Members see who founded each company and how to reach them, and an MCP server puts all of it inside Claude, ChatGPT and Cursor.",
+    "1.4M+ open jobs, read straight from company career pages, and a map of 360K+ startups. Members see who founded each company and how to reach them, and an MCP server puts all of it inside Claude, ChatGPT and Cursor.",
   image: "/remjobs.jpg",
-  imageSize: [1280, 720],
+  imageSize: [1920, 1080],
+  seo: {
+    title: "RemJobs: a live search over 1.4M+ jobs",
+    description:
+      "RemJobs reads 1.4M+ open jobs from company career pages and makes them searchable from Claude and ChatGPT. How Punyakrit Singh Makhni built it alone.",
+  },
   link: "https://www.remjobs.works/",
   video: "",
-  stats: ["400K+ live jobs", "250K+ startups", "MCP server with OAuth", "Paying users"],
+  stats: ["1.4M+ live jobs", "360K+ startups", "30K+ visitors a week", "Paying users"],
   tiles: [
-    { value: "400K+", label: "live jobs" },
-    { value: "250K+", label: "startups" },
-    { value: "MCP", label: "server with OAuth" },
+    { value: "1.4M+", label: "live jobs" },
+    { value: "360K+", label: "startups on the map" },
+    { value: "30K+", label: "visitors a week" },
     { value: "Paying", label: "users since Oct" },
   ],
   summary:
-    "A live map of 250K+ startups and 400K+ jobs, searchable from Claude and ChatGPT. Built alone.",
+    "1.4M+ live jobs and a map of 360K+ startups, searchable from Claude and ChatGPT. Built alone.",
   tech: [
     "Next.js",
     "TypeScript",
+    "Node.js",
+    "SQLite",
     "Cloudflare Workers",
-    "Durable Objects",
     "MCP",
     "Python",
     "PostgreSQL",
@@ -62,11 +83,98 @@ export const projects: Project[] = [
     "MapLibre",
   ],
   problem:
-    "Startup jobs are spread across dozens of hiring systems that each work differently, and a job search is only useful if it is current. RemJobs has to read every company's public board on a schedule, work out where each job really is and who can apply, and answer a filtered search across 400K+ jobs fast enough to feel instant, on a budget one person can carry.",
+    "Jobs are spread across dozens of hiring systems that each work differently, and a job search is only useful if it is current. RemJobs has to read every company's public board on a schedule, work out where each job really is and who can apply, and answer a filtered search across 1.4M+ jobs fast enough to feel instant, on a budget one person can carry.",
   solution:
-    "A scheduled Cloudflare container reads each company's public board, with one reader per hiring system, then classifies every job by role, location and remote scope. Results are published to KV as shards under new versioned keys. A Durable Object holds the decoded index in memory and a one-minute ping keeps it warm, so a filtered search comes back in 8-16 ms. Clerk handles sign-in and Dodo Payments handles paid plans. The MCP server is stateless: each request is one JSON-RPC message with a Clerk OAuth token, so any Cloudflare location can answer it, and plan limits are checked on every call.",
+    "A collector reads the companies' public boards in 16 groups, with one reader per hiring system, and classifies every job by role, location and remote scope. Only what changed is written, as shards under new versioned keys. The index stays in memory, split into four parts by company, so a search asks all four and merges the answers. Half of all searches take under 70 ms on the server. A Cloudflare Worker in front keeps finished pages close to the reader. Clerk handles sign-in and Dodo Payments handles paid plans. The MCP server is stateless: each request is one JSON-RPC message with a Clerk OAuth token, and plan limits are checked on every call.",
   whyThis:
-    "The decision I would defend in an interview is how the index gets published. On Oct 29 a half-finished publish left the site reading a corrupted index. Now nothing a reader uses is ever overwritten: new shards land under new keys, and the version key moves last, only after every earlier write worked. A crashed run writes nothing, and the next run resumes from the last good snapshot. It is also the project where the full stack is genuinely end to end: the readers, the index, the map, the auth, the billing and the MCP server are all mine.",
+    "The decision I would defend in an interview is how the index gets published. On Oct 29 a half-finished publish left the site reading a corrupted index. Now nothing a reader uses is ever overwritten: new shards land under new keys, and the version key moves last, only after every earlier write worked. A crashed run writes nothing, and the next run resumes from the last good snapshot. Growing from 400K to 1.4M jobs got the same care: I split the index in four, and compared 448 searches with the unsplit one until every answer matched. It is also the project where the full stack is genuinely end to end: the readers, the index, the map, the auth, the billing and the MCP server are all mine.",
+  featuresTitle: "What is on it",
+  features: [
+    { title: "Remote jobs open worldwide", href: "https://www.remjobs.works/jobs/remote/worldwide", text: "Roles you can do from any country, by job title." },
+    { title: "Company pages", href: "https://www.remjobs.works/company", text: "What a company does, its open roles and where it hires remotely." },
+    { title: "Salaries", href: "https://www.remjobs.works/salaries", text: "Pay by job title and place, from the pay written in job posts." },
+    { title: "Startup map", href: "https://www.remjobs.works/map", text: "360K+ startups in 178 countries, placed by city." },
+    { title: "Resume checker", href: "https://www.remjobs.works/tools/ats-resume-checker", text: "Scores a resume against a job post and lists what is missing." },
+    { title: "MCP server", href: "https://www.remjobs.works/mcp", text: "Search from Claude, ChatGPT or Cursor in your own words." },
+  ],
+  live: {
+    title: "Its traffic, live",
+    text: "Real numbers, new every minute, measured with Seabird, my own analytics. Point at a day or tap it to see the numbers.",
+  },
+  shotsTitle: "Inside it",
+  shots: [
+    { src: "/work/remjobs-list.jpg", size: [1920, 1080], caption: "One of its lists: remote customer support jobs open worldwide" },
+    { src: "/work/remjobs-mcp.jpg", size: [1920, 1080], caption: "The MCP server, for Claude, ChatGPT and Cursor" },
+  ],
+},
+{
+  category: "web",
+  title: "Seabird",
+  description:
+    "Web analytics that shows which visits turn into sales. It follows a visitor from the post, search or ChatGPT answer that sent them to the payment they made.",
+  image: "/work/seabird.jpg",
+  imageSize: [1920, 1080],
+  imageNote: "Seabird's public demo. The website and its numbers are made up.",
+  seo: {
+    title: "Seabird: web analytics that ties visits to sales",
+    description:
+      "Seabird is web analytics that shows which post, search or ChatGPT answer brought a paying customer. How Punyakrit Singh Makhni built it, with live numbers.",
+  },
+  link: "https://tryseabird.com/",
+  video: "",
+  stats: ["5 payment providers", "99% fewer crawler writes", "1,300+ tests", "Built alone"],
+  tiles: [
+    { value: "5", label: "payment providers" },
+    { value: "99%", label: "fewer crawler writes" },
+    { value: "1,300+", label: "tests" },
+    { value: "6 KB", label: "live widget" },
+  ],
+  summary:
+    "Web analytics that shows which visits turn into sales. Built and run alone.",
+  timeline: "Nov 2026 to now",
+  team: "Built alone",
+  tech: [
+    "TypeScript",
+    "React",
+    "Hono",
+    "Cloudflare Workers",
+    "D1",
+    "Durable Objects",
+    "Vite",
+    "Better Auth",
+    "Dodo Payments",
+    "Stripe",
+    "Vitest",
+  ],
+  problem:
+    "Most analytics stop at traffic. A founder with a few small products needs to know something else: which post, which search or which AI answer brought someone who paid. Payments live with one provider, visits with another tool, and the two rarely meet. AI crawlers are missing altogether, because they never run a page's script.",
+  solution:
+    "One small script records visits, pages, goals and errors. A Cloudflare Worker takes them in and D1 keeps them. Payments arrive through signed webhooks from Stripe, Dodo Payments, Polar, Paddle or Lemon Squeezy and are matched to the visitor who paid, so every source and campaign carries its revenue. Crawlers are reported by the website's own server, which shows the pages ChatGPT, Claude and Perplexity read. Watched pages are opened every minute, and a page counts as down only after two failed minutes in a row, so one slow answer never sends an alarm.",
+  whyThis:
+    "The decision I would defend in an interview is how it treats its database. D1 answers one question at a time, and after a few heavy seconds it refuses everything, new visits included. One day of crawlers on RemJobs was 147,752 page reads, and saving each one cost 678,137 row writes. Now a Durable Object holds them and writes one row every 15 minutes. The same day costs 5,884 writes, and the reports come out the same. Finished days are added up once, heavy reports take turns, and when the database is busy the page keeps the last good numbers instead of showing an error.",
+  featuresTitle: "What it does",
+  features: [
+    { title: "Sales by source", href: "https://tryseabird.com/guides/revenue-attribution", text: "Each payment is matched to the visitor who made it, and to what sent them." },
+    { title: "AI traffic", href: "https://tryseabird.com/features/ai-analytics", text: "Visitors from ChatGPT, Claude and Perplexity, and the pages their crawlers read." },
+    { title: "Social posts", href: "https://tryseabird.com/features/social-post-analytics", text: "Visits and sales from Reddit, X, LinkedIn and Instagram, down to the post when its link is tagged." },
+    { title: "Uptime checks", href: "https://tryseabird.com/features/uptime-monitoring", text: "Pages opened every minute, an email when one stops working, and a public status page." },
+    { title: "Live visitor widget", href: "https://tryseabird.com/features/live-visitor-widget", text: "A small globe, graph or badge for your own website. The ones on this page are real." },
+    { title: "Public overview", href: "https://tryseabird.com/stats/example", text: "One page of your numbers to share, with only what you choose on it." },
+  ],
+  live: {
+    title: "Live on RemJobs",
+    text: "RemJobs runs on Seabird. This is its real traffic, new every minute. Point at a day or tap it to see the numbers.",
+  },
+  shotsTitle: "Inside it",
+  shots: [
+    { src: "/work/seabird-home.jpg", size: [1920, 1080], caption: "The front page of tryseabird.com" },
+    { src: "/work/seabird-ai.jpg", size: [1920, 1080], caption: "AI assistants next to search, with sample data" },
+  ],
+  faqs: [
+    { question: "What is Seabird?", answer: "Seabird is a web analytics tool for people who sell online. It shows where visitors come from, what they do and which visits lead to a payment." },
+    { question: "Who built Seabird?", answer: "Punyakrit Singh Makhni built it alone and runs it. It started in November 2026, and it measures RemJobs and this website." },
+    { question: "How is it different from Google Analytics?", answer: "Google Analytics covers many kinds of teams and questions. Seabird starts with one: which visits bring paying customers. It connects to the payment provider directly, and it shows the AI crawlers that read a website." },
+  ],
 },
 {
   category: "web",

@@ -6,9 +6,11 @@ import { projects } from "@/lib/projectsData";
 import { projectSlug } from "@/lib/projectSlug";
 import Section, { WRAP } from "@/components/landing/Section";
 import Screenshot from "@/components/landing/Screenshot";
+import LiveWidget from "@/components/landing/LiveWidget";
 import { Facts } from "@/components/landing/Work";
 import {
   BreadcrumbJsonLd,
+  FAQJsonLd,
   SoftwareApplicationJsonLd,
 } from "@/components/seo/JsonLd";
 import { SITE_URL, createMetadata } from "@/lib/seo";
@@ -50,8 +52,10 @@ export async function generateMetadata({
   }
 
   return createMetadata({
-    title: `${project.title} - Case Study`,
-    description: `${project.description} Built with ${project.tech.join(", ")}.`,
+    title: project.seo?.title ?? `${project.title} - Case Study`,
+    description:
+      project.seo?.description ??
+      `${project.description} Built with ${project.tech.join(", ")}.`,
     path: `/pow/${projectSlug(project.title)}`,
     keywords: [project.title, ...project.tech, "Full Stack Engineering Project"],
     tags: project.tech,
@@ -103,6 +107,8 @@ export default async function ProjectPage({
         }}
       />
 
+      {project.faqs && <FAQJsonLd faqs={project.faqs} />}
+
       <header className={`${WRAP} pt-8 sm:pt-12`}>
         <Link
           href="/pow"
@@ -131,7 +137,7 @@ export default async function ProjectPage({
               <a
                 href={project.link}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="inline-flex h-11 items-center rounded-full bg-foreground px-5 text-sm font-medium text-background no-underline transition-opacity hover:opacity-85"
               >
                 Open {host(project.link)}
@@ -212,18 +218,66 @@ export default async function ProjectPage({
         ) : (
           <Screenshot project={project} eager />
         )}
+        {project.imageNote && (
+          <p className="mt-4 text-sm text-muted-foreground">{project.imageNote}</p>
+        )}
       </div>
 
       <div className="mt-10 sm:mt-14">
         <Section title="The problem" tight>
           <p className={prose}>{project.problem}</p>
         </Section>
+        {project.features && (
+          <Section title={project.featuresTitle ?? "What it does"} tight>
+            <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+              {project.features.map(({ title, text, href }) => (
+                <li key={title}>
+                  <a href={href} target="_blank" rel="noopener" className="text-lg font-medium underline-offset-4">
+                    {title}
+                  </a>
+                  <p className="mt-1 max-w-[44ch] leading-[1.55] text-muted-foreground">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
+        {project.live && (
+          <Section title={project.live.title} tight>
+            <p className={prose}>{project.live.text}</p>
+            <LiveWidget site="remjobs" look="graph" views className="mt-6" />
+          </Section>
+        )}
         <Section title="How I built it" tight>
           <p className={prose}>{project.solution}</p>
         </Section>
         <Section title="Why this one" tight>
           <p className={`${prose} text-muted-foreground`}>{project.whyThis}</p>
         </Section>
+        {project.shots && (
+          <Section title={project.shotsTitle ?? "Inside it"} tight>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {project.shots.map(({ src, size, caption }) => (
+                <figure key={src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt="" width={size[0]} height={size[1]} loading="lazy" decoding="async" className="h-auto w-full rounded-[14px] border border-border bg-surface" />
+                  <figcaption className="mt-2 text-sm text-muted-foreground">{caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </Section>
+        )}
+        {project.faqs && (
+          <Section title="Questions" tight>
+            <dl className="space-y-7">
+              {project.faqs.map(({ question, answer }) => (
+                <div key={question}>
+                  <dt className="text-lg font-medium">{question}</dt>
+                  <dd className="mt-1 max-w-[62ch] leading-[1.6] text-muted-foreground">{answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+        )}
         <Section title="Built with" tight>
           <p className={prose}>{project.tech.join(", ")}</p>
         </Section>
